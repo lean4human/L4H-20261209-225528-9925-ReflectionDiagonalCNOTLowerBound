@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-225528-9925-ReflectionDiagonalCNOTLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove the following. For every integer $n\\ge 1$, there exists a real phase function $\\theta:\\{0,1\\}^{2n}\\to\\mathbb{R}$ with $\\theta(\\bar x)=\\theta(x)$ for every $x$, such that every ancilla-free circuit of $\\mathrm{CNOT}$ and $R_z$ gates on $2n$ qubits that exactly realizes $D_\\theta=\\operatorname{diag}(e^{i\\theta(x)})$ up to a global phase uses at least $2^{2n-1}+2n-2$ $\\mathrm{CNOT}$ gates.",
+          "title": "Huang–Kosugi–Nishi–Matsushita conjecture on the worst-case CNOT count for reflection-symmetric diagonal unitaries",
+          "value": "The lower bound makes the paper's CNOT budget sharp in the worst case for reflection-symmetric diagonal synthesis."
+        },
+        "zh": {
+          "statement": "证明或否证下列命题。对每个整数 $n\\ge 1$，都存在实相位函数 $\\theta:\\{0,1\\}^{2n}\\to\\mathbb{R}$，对每个 $x$ 满足 $\\theta(\\bar x)=\\theta(x)$。在 $2n$ 个量子比特上，仅使用 $\\mathrm{CNOT}$ 与 $R_z$ 门且不使用辅助量子比特时，每个在允许相差一个全局相位的意义下精确实现 $D_\\theta=\\operatorname{diag}(e^{i\\theta(x)})$ 的电路都至少需要 $2^{2n-1}+2n-2$ 个 $\\mathrm{CNOT}$ 门。",
+          "title": "Huang–Kosugi–Nishi–Matsushita 关于反射对称对角酉矩阵最坏情形 CNOT 门数的猜想",
+          "value": "这一下界与论文的构造上界相合，确定了反射对称对角酉矩阵综合在最坏情形下所需的 CNOT 门数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Xinchi Huang",
+          "Taichi Kosugi",
+          "Hirofumi Nishi",
+          "Yu-ichiro Matsushita"
+        ],
+        "locator": "Section VI (Conclusion), p. 12, paragraph beginning “Although we conjecture”. Equation (1) in Section II, p. 2, gives the symmetry of the real phases.",
+        "path": "README.md",
+        "prior_credit": "Huang, Kosugi, Nishi and Matsushita prove the matching upper bound by Algorithm 1 and Appendix C and conjecture the worst-case lower bound in Section VI. The cited TrureTuring theorem proves the existential worst-case lower bound for every positive n in the same ancilla-free gate model.",
+        "revision": "f70b5fa05ac01416a30cd5c652e503101cf9f4be",
+        "sha256": "502580c12be72bb41f2ca6f6d8beb72905f4c3c0363edaf2294b70d5542333b9"
+      },
+      "state": "preparing",
+      "target_digest": "33299f99d39a25142801fe8a431cef18d882ece46f7b2105a4309027b8aa367f"
+    }
+  }
 }
