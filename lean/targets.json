@@ -24,6 +24,30 @@
           "value": "这一下界与论文的构造上界相合，确定了反射对称对角酉矩阵综合在最坏情形下所需的 CNOT 门数。"
         }
       },
+      "review": {
+        "boundary_cases": "The first size is n equal to one and yields a lower bound of two CNOT gates. Empty lists have identity matrix. Zero cannot be the scalar in a unitary matrix equality.",
+        "correspondence": {
+          "conclusion": "Some allowed phase at every positive size requires at least 2^(2n−1) + 2n−2 CNOT entries in every such realization.",
+          "correspondence": "Because Algorithm 1 realizes every allowed phase within the given count, the worst-case optimality statement is equivalent to existence of a phase with the stated lower bound at each size.",
+          "definitions": "Eq. (1) complements both n-bit indices. The fixed Lean register concatenates them and uses the standard CNOT permutation and single-wire Rz matrices.",
+          "hypotheses": "Take n ≥ 1 and choose a real complement-invariant phase. Quantify over ancilla-free finite CNOT and Rz circuits on the same 2n wires and assume exact matrix equality up to a complex scalar.",
+          "reviewer": "site-review-woNmCpXD4faae5lCfSrQ4kQOwv8VJRolJnR9QiPcw14",
+          "scope": "Section VI also asks for optimal depth and for efficient higher-dimensional potential synthesis. The frozen proposition addresses worst-case CNOT count for the general reflection-symmetric class on 2n wires.",
+          "source_statement": "Section VI p. 12 conjectures that the Section IV B construction has the best worst-case CNOT count for the Eq. (1) class."
+        },
+        "dependencies": "The target imports Mathlib and defines the model locally. Literature correspondence uses Section II, Section IV B and Algorithm 1, Appendix C, Section VI, and the main ancilla-free model in Section I and Appendix D.",
+        "domains": "The parameter is a positive natural. Basis labels are Boolean strings of length 2n. Phases and rotation angles are real. Unitaries and the global scalar use complex coefficients.",
+        "evidence": {
+          "audit_sha256": "ddb318a05debf2653d300f41ab41f2cb9bb33172c7f6a798a96041c3b5266570",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9335dd209ad2fafc4c50b039c4c874305e8b876883057008addd334445ba6c58"
+        },
+        "nonvacuity": "The source construction yields an exact realization up to phase for every admissible θ using the allowed gates, including the witness in the frozen existential proposition.",
+        "preparer": "site-publication-f70b5fa05ac01416a30cd5c652e503101cf9f4be",
+        "reviewer": "site-review-woNmCpXD4faae5lCfSrQ4kQOwv8VJRolJnR9QiPcw14",
+        "source_sha256": "502580c12be72bb41f2ca6f6d8beb72905f4c3c0363edaf2294b70d5542333b9",
+        "target_digest": "33299f99d39a25142801fe8a431cef18d882ece46f7b2105a4309027b8aa367f"
+      },
       "source": {
         "authors": [
           "Xinchi Huang",
@@ -37,7 +61,7 @@
         "revision": "f70b5fa05ac01416a30cd5c652e503101cf9f4be",
         "sha256": "502580c12be72bb41f2ca6f6d8beb72905f4c3c0363edaf2294b70d5542333b9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "33299f99d39a25142801fe8a431cef18d882ece46f7b2105a4309027b8aa367f"
     }
   }
