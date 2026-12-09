@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 1$, there exists a real phase function $\\theta:\\{0,1\\}^{2n}\\to\\mathbb{R}$ with $\\theta(\\bar x)=\\theta(x)$ for every $x$",
+      "id": "positive-size-and-reflection",
+      "lean_fragment": "  ∀ n : ℕ, 1 ≤ n →\n    ∃ θ : ReflectionDiagonalBasis (2 * n) → ℝ,\n      (∀ x, θ (fun j => !(x j)) = θ x) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every ancilla-free circuit of $\\mathrm{CNOT}$ and $R_z$ gates on $2n$ qubits",
+      "id": "ancilla-free-gate-alphabet",
+      "lean_fragment": "      ∀ (circuit : List (ReflectionDiagonalGate (2 * n))) (c : ℂ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A $\\mathrm{CNOT}$ may use any distinct target and control wires and replaces the target bit by its XOR with the control bit.",
+      "id": "cnot-action",
+      "lean_fragment": "abbrev ReflectionDiagonalGate (m : ℕ) :=\n  {p : Fin m × Fin m // p.1 ≠ p.2} ⊕ (Fin m × ℝ)\n\nprivate noncomputable def reflectionDiagonalCnotMatrix {m : ℕ} (t c : Fin m)\n    (_h : t ≠ c) : Matrix (ReflectionDiagonalBasis m) (ReflectionDiagonalBasis m) ℂ :=\n  (1 : Matrix (ReflectionDiagonalBasis m) (ReflectionDiagonalBasis m) ℂ).submatrix id\n    (fun y => Function.update y t (Bool.xor (y t) (y c)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $\\phi\\in\\mathbb{R}$, $R_z(\\phi)=\\operatorname{diag}(e^{-i\\phi/2},e^{i\\phi/2})$ acts on one wire.",
+      "id": "real-z-rotation",
+      "lean_fragment": "private noncomputable def reflectionDiagonalRzMatrix {m : ℕ} (q : Fin m) (φ : ℝ) :\n    Matrix (ReflectionDiagonalBasis m) (ReflectionDiagonalBasis m) ℂ :=\n  Matrix.diagonal (fun x =>\n    if x q = false then Complex.exp (((-φ / 2 : ℝ) : ℂ) * Complex.I)\n    else Complex.exp (((φ / 2 : ℝ) : ℂ) * Complex.I))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "exactly realizes $D_\\theta=\\operatorname{diag}(e^{i\\theta(x)})$ up to a global phase",
+      "id": "exact-realization-up-to-phase",
+      "lean_fragment": "        reflectionDiagonalCircuitMatrix circuit =\n          c • Matrix.diagonal (fun x => Complex.exp ((θ x : ℂ) * Complex.I)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "uses at least $2^{2n-1}+2n-2$ $\\mathrm{CNOT}$ gates.",
+      "id": "cnot-count-lower-bound",
+      "lean_fragment": "            2 ^ (2 * n - 1) + 2 * n - 2 ≤ reflectionDiagonalCnotCount circuit",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f70b5fa05ac01416a30cd5c652e503101cf9f4be",
+  "reading": {
+    "en": {
+      "contribution": "The frozen goal asks for a hard reflection-invariant phase for each positive size and lower-bounds every exact implementation of it. The source’s matching construction then gives the worst-case optimum.",
+      "credit": "Xinchi Huang, Taichi Kosugi, Hirofumi Nishi and Yu-ichiro Matsushita proposed optimality and proved the constructive upper bound. The fixed TrureTuring result proves the lower-bound proposition.",
+      "motivation": "Reflection symmetry permits a smaller CNOT budget for exact diagonal synthesis. The conjecture determines whether Algorithm 1 gives the optimal uniform budget on this class.",
+      "statement": "Prove or disprove the following. For every integer $n\\ge 1$, there exists a real phase function $\\theta:\\{0,1\\}^{2n}\\to\\mathbb{R}$ with $\\theta(\\bar x)=\\theta(x)$ for every $x$, such that every ancilla-free circuit of $\\mathrm{CNOT}$ and $R_z$ gates on $2n$ qubits that exactly realizes $D_\\theta=\\operatorname{diag}(e^{i\\theta(x)})$ up to a global phase uses at least $2^{2n-1}+2n-2$ $\\mathrm{CNOT}$ gates.",
+      "title": "Huang–Kosugi–Nishi–Matsushita conjecture on the worst-case CNOT count for reflection-symmetric diagonal unitaries"
+    },
+    "zh": {
+      "contribution": "冻结命题要求每个正整数规模都存在一个反射对称的相位，使其所有精确实现都满足该门数下界。结合论文的构造上界即可确定最坏情形门数。",
+      "credit": "Xinchi Huang、Taichi Kosugi、Hirofumi Nishi 和 Yu-ichiro Matsushita 证明了构造上界并提出最优性猜想。固定 TrureTuring 声明证明所录下界。",
+      "motivation": "反射对称性减少了精确综合对角酉矩阵的 CNOT 门预算。猜想问论文算法 1 的统一门数上界是否为最优。",
+      "statement": "证明或否证下列命题。对每个整数 $n\\ge 1$，都存在实相位函数 $\\theta:\\{0,1\\}^{2n}\\to\\mathbb{R}$，对每个 $x$ 满足 $\\theta(\\bar x)=\\theta(x)$。在 $2n$ 个量子比特上，仅使用 $\\mathrm{CNOT}$ 与 $R_z$ 门且不使用辅助量子比特时，每个在允许相差一个全局相位的意义下精确实现 $D_\\theta=\\operatorname{diag}(e^{i\\theta(x)})$ 的电路都至少需要 $2^{2n-1}+2n-2$ 个 $\\mathrm{CNOT}$ 门。",
+      "title": "Huang–Kosugi–Nishi–Matsushita 关于反射对称对角酉矩阵最坏情形 CNOT 门数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-225528-9925-ReflectionDiagonalCNOTLowerBound",
+  "review_scope": {
+    "boundary_cases": "The first size is n equal to one and yields a lower bound of two CNOT gates. Empty lists have identity matrix. Zero cannot be the scalar in a unitary matrix equality.",
+    "correspondence": {
+      "conclusion": "Some allowed phase at every positive size requires at least 2^(2n−1) + 2n−2 CNOT entries in every such realization.",
+      "correspondence": "Because Algorithm 1 realizes every allowed phase within the given count, the worst-case optimality statement is equivalent to existence of a phase with the stated lower bound at each size.",
+      "definitions": "Eq. (1) complements both n-bit indices. The fixed Lean register concatenates them and uses the standard CNOT permutation and single-wire Rz matrices.",
+      "hypotheses": "Take n ≥ 1 and choose a real complement-invariant phase. Quantify over ancilla-free finite CNOT and Rz circuits on the same 2n wires and assume exact matrix equality up to a complex scalar.",
+      "reviewer": "site-review-woNmCpXD4faae5lCfSrQ4kQOwv8VJRolJnR9QiPcw14",
+      "scope": "Section VI also asks for optimal depth and for efficient higher-dimensional potential synthesis. The frozen proposition addresses worst-case CNOT count for the general reflection-symmetric class on 2n wires.",
+      "source_statement": "Section VI p. 12 conjectures that the Section IV B construction has the best worst-case CNOT count for the Eq. (1) class."
+    },
+    "dependencies": "The target imports Mathlib and defines the model locally. Literature correspondence uses Section II, Section IV B and Algorithm 1, Appendix C, Section VI, and the main ancilla-free model in Section I and Appendix D.",
+    "domains": "The parameter is a positive natural. Basis labels are Boolean strings of length 2n. Phases and rotation angles are real. Unitaries and the global scalar use complex coefficients.",
+    "nonvacuity": "The source construction yields an exact realization up to phase for every admissible θ using the allowed gates, including the witness in the frozen existential proposition.",
+    "preparer": "site-publication-f70b5fa05ac01416a30cd5c652e503101cf9f4be",
+    "reviewer": "site-review-woNmCpXD4faae5lCfSrQ4kQOwv8VJRolJnR9QiPcw14",
+    "source_sha256": "502580c12be72bb41f2ca6f6d8beb72905f4c3c0363edaf2294b70d5542333b9",
+    "target_digest": "33299f99d39a25142801fe8a431cef18d882ece46f7b2105a4309027b8aa367f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Xinchi Huang",
+      "Taichi Kosugi",
+      "Hirofumi Nishi",
+      "Yu-ichiro Matsushita"
+    ],
+    "locator": "Section VI (Conclusion), p. 12, paragraph beginning “Although we conjecture”. Equation (1) in Section II, p. 2, gives the symmetry of the real phases.",
+    "path": "README.md",
+    "prior_credit": "Huang, Kosugi, Nishi and Matsushita prove the matching upper bound by Algorithm 1 and Appendix C and conjecture the worst-case lower bound in Section VI. The cited TrureTuring theorem proves the existential worst-case lower bound for every positive n in the same ancilla-free gate model.",
+    "revision": "f70b5fa05ac01416a30cd5c652e503101cf9f4be",
+    "sha256": "502580c12be72bb41f2ca6f6d8beb72905f4c3c0363edaf2294b70d5542333b9"
+  },
+  "source_digest": "502580c12be72bb41f2ca6f6d8beb72905f4c3c0363edaf2294b70d5542333b9",
+  "sources": {
+    "README.md": {
+      "sha256": "502580c12be72bb41f2ca6f6d8beb72905f4c3c0363edaf2294b70d5542333b9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\n\nabbrev ReflectionDiagonalBasis (m : ℕ) := Fin m → Bool\n\n/-- A CNOT with distinct target and control, or an Rz rotation. -/\nabbrev ReflectionDiagonalGate (m : ℕ) :=\n  {p : Fin m × Fin m // p.1 ≠ p.2} ⊕ (Fin m × ℝ)\n\nprivate noncomputable def reflectionDiagonalCnotMatrix {m : ℕ} (t c : Fin m)\n    (_h : t ≠ c) : Matrix (ReflectionDiagonalBasis m) (ReflectionDiagonalBasis m) ℂ :=\n  (1 : Matrix (ReflectionDiagonalBasis m) (ReflectionDiagonalBasis m) ℂ).submatrix id\n    (fun y => Function.update y t (Bool.xor (y t) (y c)))\n\nprivate noncomputable def reflectionDiagonalRzMatrix {m : ℕ} (q : Fin m) (φ : ℝ) :\n    Matrix (ReflectionDiagonalBasis m) (ReflectionDiagonalBasis m) ℂ :=\n  Matrix.diagonal (fun x =>\n    if x q = false then Complex.exp (((-φ / 2 : ℝ) : ℂ) * Complex.I)\n    else Complex.exp (((φ / 2 : ℝ) : ℂ) * Complex.I))\n\nnoncomputable def reflectionDiagonalGateMatrix {m : ℕ} :\n    ReflectionDiagonalGate m → Matrix (ReflectionDiagonalBasis m) (ReflectionDiagonalBasis m) ℂ :=\n  Sum.elim\n    (fun p => reflectionDiagonalCnotMatrix p.1.1 p.1.2 p.2)\n    (fun p => reflectionDiagonalRzMatrix p.1 p.2)\n\nnoncomputable def reflectionDiagonalCircuitMatrix {m : ℕ} (circuit : List (ReflectionDiagonalGate m)) :\n    Matrix (ReflectionDiagonalBasis m) (ReflectionDiagonalBasis m) ℂ :=\n  circuit.foldr (fun g acc => reflectionDiagonalGateMatrix g * acc) 1\n\ndef reflectionDiagonalCnotCount {m : ℕ} (circuit : List (ReflectionDiagonalGate m)) : ℕ :=\n  (circuit.filter (Sum.elim (fun _ => true) (fun _ => false))).length\n\n/-- The worst-case CNOT lower bound in Huang et al., arXiv:2310.06676v2, Section VI. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    ∃ θ : ReflectionDiagonalBasis (2 * n) → ℝ,\n      (∀ x, θ (fun j => !(x j)) = θ x) ∧\n      ∀ (circuit : List (ReflectionDiagonalGate (2 * n))) (c : ℂ),\n        reflectionDiagonalCircuitMatrix circuit =\n          c • Matrix.diagonal (fun x => Complex.exp ((θ x : ℂ) * Complex.I)) →\n            2 ^ (2 * n - 1) + 2 * n - 2 ≤ reflectionDiagonalCnotCount circuit\n",
+    "state": "preparing",
+    "target_digest": "33299f99d39a25142801fe8a431cef18d882ece46f7b2105a4309027b8aa367f"
+  },
+  "target_id": "proposition"
+}
