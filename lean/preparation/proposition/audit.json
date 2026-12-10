@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest admissible n is one, giving two wires and two complement pairs. The positive-size premise excludes n equal to zero.",
+      "clause": "positive-size-and-reflection",
+      "conclusion": "The witness satisfies θ at the simultaneous complement of both registers equal to θ at the original basis string.",
+      "definitions": "The two n-bit register indices of Eq. (1) concatenate to a function Fin (2 * n) → Bool. The target lifts Bool negation pointwise.",
+      "dependencies": "This reading uses the definition of D(θ) and Eq. (1) in Section II and the register identification in Section IV, p. 3.",
+      "hypotheses": "The size assumption is 1 ≤ n in the naturals, and the phase values are real. Equation (1) requires equality of those real values.",
+      "nonvacuity": "There are real functions on the basis with the reflection condition, for instance constant phases. The whole proposition also requires a hard witness.",
+      "quantifiers": "The universal quantifier over positive n precedes the existential quantifier over a function θ, followed by reflection for every basis string x.",
+      "scope_and_credit": "The four authors define the phase symmetry and conjecture a worst case. Choosing the witness as a function of n expresses that worst-case quantifier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty list is included and its product is the identity. For n equal to one the allowed wire set still contains a distinct CNOT pair.",
+      "clause": "ancilla-free-gate-alphabet",
+      "conclusion": "Every such list whose matrix realizes the witness up to global phase is subject to the lower bound.",
+      "definitions": "ReflectionDiagonalGate is a sum of a distinct ordered pair of wires and a wire paired with a real angle. The circuit is a list of this type.",
+      "dependencies": "The gate sum and its matrix dispatch are at Target.lean lines 8 to 26. Lines 28 to 30 give the list product.",
+      "hypotheses": "Every gate in the list acts on the same 2n wires. The source uses CNOT and Rz with no auxiliary qubits in Section I and Appendix D.",
+      "nonvacuity": "Algorithm 1 supplies a finite circuit on those wires for every phase satisfying Eq. (1), with Appendix C establishing its matrix up to a phase.",
+      "quantifiers": "For the selected θ and n, the target ranges over every finite circuit list on Fin (2 * n) and every complex scalar.",
+      "scope_and_credit": "This is the main gate model of the authors. Figure 7 and Appendix D describe a separate construction using an auxiliary qubit for a special potential.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A false control leaves the vector unchanged. A true control flips the target. Reapplying the update recovers the original input.",
+      "clause": "cnot-action",
+      "conclusion": "On each computational basis input, the control and other coordinates stay fixed and the target becomes its XOR with the control bit.",
+      "definitions": "The identity submatrix has its column indexed by Function.update y t (Bool.xor (y t) (y c)), giving the standard CNOT permutation matrix.",
+      "dependencies": "This is the target and control convention of Section IV B and the explicit XOR action in Appendix C, p. 14, Step 0.",
+      "hypotheses": "Both indices lie in Fin m with m equal to 2 * n in the proposition. The subtype requires the target and control to be distinct.",
+      "nonvacuity": "At least two wires exist even for n equal to one, so the distinctness condition permits gates in both orientations.",
+      "quantifiers": "The CNOT component permits every ordered target and control pair from the same finite wire type, subject to distinctness.",
+      "scope_and_credit": "The gate action is the standard CNOT used by the source. The target counts such gates across all choices of distinct wires.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero angle gives the identity. Shifting the angle by an integer multiple of 2π changes the matrix by a scalar sign.",
+      "clause": "real-z-rotation",
+      "conclusion": "The matrix gives the two eigenphases in the order of the computational basis states zero and one.",
+      "definitions": "The diagonal entry is exp of −iφ/2 when the qth bit is false and exp of iφ/2 when it is true.",
+      "dependencies": "Lines 16 to 20 define the rotation, and the right summand dispatches to it at line 26. Appendix C supplies the sign convention.",
+      "hypotheses": "The gate acts on one wire and the other bits remain fixed. Appendix C gives the exponent in the form −iφ(−1)^b/2.",
+      "nonvacuity": "The rotation family includes nonidentity gates. Reducing angles modulo 2π gives a representation in the F-block angle interval up to phase.",
+      "quantifiers": "The rotation component permits every real φ and every choice q of a wire in the same register.",
+      "scope_and_credit": "The paper supplies the rotation convention. Its F-block angle interval and the Lean real-angle family agree for synthesis up to global phase.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The scalar zero cannot satisfy the matrix equality since the basis is nonempty and the circuit product is unitary. The scalar one permits exact equality.",
+      "clause": "exact-realization-up-to-phase",
+      "conclusion": "An exact realization with one global phase triggers the count inequality. The inverse phase convention of Section IV B describes the same relation.",
+      "definitions": "The diagonal of exp((θ x) times i) uses the computational basis, and scalar multiplication by c applies the same factor to the full matrix.",
+      "dependencies": "The equality uses the list product at lines 28 to 30 and the exponential diagonal at lines 41 to 42. Section IV B and Appendix C justify exactness.",
+      "hypotheses": "The hypothesis is equality of complex matrices. The circuit product and the target diagonal matrix are unitary, which forces |c| equal to one.",
+      "nonvacuity": "The source proves that Algorithm 1 realizes each Eq. (1) instance up to phase, so the equality premise is attainable for the witness.",
+      "quantifiers": "The implication ranges over every complex c and every circuit after fixing the single reflection-invariant θ.",
+      "scope_and_credit": "The global-phase model comes from the source. The target takes exact synthesis in that model and leaves approximate synthesis outside its scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to one the lower bound is two as in the smallest case of Table VII. For all admissible n the natural subtractions are ordinary nonnegative ones.",
+      "clause": "cnot-count-lower-bound",
+      "conclusion": "The number of CNOT entries is at least 2^(2n−1) + 2n−2. The same number is the constructive upper bound of Algorithm 1.",
+      "definitions": "The count filters the list by the distinct-pair CNOT summand. The exponent is 2 * n - 1 and the final subtraction subtracts two from the whole sum.",
+      "dependencies": "Lines 32 to 33 define the count and line 43 gives its direction. Section VI p. 12 states the conjecture and Section IV B supplies the upper bound.",
+      "hypotheses": "The bound needs both the selected reflection-invariant phase and a circuit that realizes its diagonal unitary up to a global phase.",
+      "nonvacuity": "The constructive upper bound ensures implementability, and the lower bound then yields a tight worst-case count when combined with that bound.",
+      "quantifiers": "For each positive n, every exact realization of its selected θ obeys the inequality for the natural-number CNOT count.",
+      "scope_and_credit": "Huang, Kosugi, Nishi and Matsushita give the upper bound and conjecture optimality. The fixed TrureTuring result proves the lower-bound proposition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9335dd209ad2fafc4c50b039c4c874305e8b876883057008addd334445ba6c58",
+  "repository": "lean4human/L4H-20261209-225528-9925-ReflectionDiagonalCNOTLowerBound",
+  "reviewer_operation": "site-review-woNmCpXD4faae5lCfSrQ4kQOwv8VJRolJnR9QiPcw14",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and assumptions cover positive size, real reflection-invariant phases, the finite ancilla-free CNOT and Rz circuit model, exactness up to one global phase, and the existential worst-case lower bound. Section IV B and Appendix C provide the matching constructive upper bound and make the worst-case reading of Section VI nonvacuous. The source credit and the fixed formal lower-bound proof are identified explicitly.",
+  "source_digest": "502580c12be72bb41f2ca6f6d8beb72905f4c3c0363edaf2294b70d5542333b9",
+  "target_id": "proposition"
+}
